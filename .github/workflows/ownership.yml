@@ -2,7 +2,7 @@ name: Native ownership
 
 on:
   push:
-    branches: [master, miyako-picture-to-ico-ownership-audit]
+    branches: [main, miyako-picture-to-ico-ownership-audit]
     paths:
       - '4D Plugin API/**'
       - '4DPlugin.cpp'
