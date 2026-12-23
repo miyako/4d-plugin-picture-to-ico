@@ -395,13 +395,16 @@ static void dispatchCase(int mode)
 {
     expected = utf16(".png");
     auto input = makePicture();
-    auto output = PA_NewHandle(1);
+    auto output = PA_NewHandle(1), original = output;
     BytePtr params[] = {reinterpret_cast<BytePtr>(&input), reinterpret_cast<BytePtr>(&output)};
     sLONG_PTR result = 0;
     metadataMode = mode == 8 ? 0 : mode == 9 ? 2 : 1;
     failAt = mode >= 1 && mode <= 7 ? mode : 0;
     CommandDispatcher(1, &result, params);
     check(pictures[input] == 1, "dispatcher consumed borrowed input");
+    // The original handle belongs to 4D: the plug-in must leave it alone.
+    check(output != original && handles.count(original), "dispatcher disposed of 4D's BLOB handle");
+    PA_DisposeHandle(original); // 4D
     size_t size = PA_GetHandleSize(output);
     if (mode == 0) {
         check(commandCalls == 7 && dataCalls == 18 && size == 120, "complete ICO dispatch");
