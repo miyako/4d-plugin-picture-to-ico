@@ -11,7 +11,7 @@
 
 #include "4DPluginAPI.h"
 #include "4DPlugin.h"
-#include "CommandArguments.h"
+#include "4D Plugin API/Classes/CommandArguments.h"
 
 void PluginMain(PA_long32 selector, PA_PluginParameters params)
 {
