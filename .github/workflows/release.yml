@@ -192,7 +192,10 @@ jobs:
   build-macos:
     name: Build macOS, package, sign, notarize & release
     needs: [version, build-windows, sign-windows, verify-signed-windows]
-    runs-on: macos-latest
+    # macos-latest is an arm64 image whose hosted pool is severely
+    # capacity-constrained (jobs sit queued and are auto-cancelled). Use the
+    # x64 image; xcodebuild still produces the universal arm64+x86_64 binary.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
         with:
